@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Field Mapping List View -->
+        <record id="view_yousign_field_mapping_list" model="ir.ui.view">
+            <field name="name">yousign.field.mapping.list</field>
+            <field name="model">yousign.field.mapping</field>
+            <field name="arch" type="xml">
+                <list string="Field Mappings">
+                    <field name="sequence" widget="handle"/>
+                    <field name="template_id"/>
+                    <field name="template_name"/>
+                    <field name="odoo_field"/>
+                    <field name="yousign_field"/>
+                    <field name="active"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Field Mapping Form View -->
+        <record id="view_yousign_field_mapping_form" model="ir.ui.view">
+            <field name="name">yousign.field.mapping.form</field>
+            <field name="model">yousign.field.mapping</field>
+            <field name="arch" type="xml">
+                <form string="Field Mapping">
+                    <header>
+                        <field name="active" widget="boolean_toggle"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="display_name" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="template_id" options="{'no_create': True}"/>
+                                <field name="template_name" readonly="1"/>
+                                <field name="sequence"/>
+                            </group>
+                        <group>
+                            <field name="odoo_field" widget="DynamicModelFieldSelectorChar" 
+                                   options="{'model': 'model_name'}"
+                                   placeholder="Click to select field..."/>
+                            <field name="model_name" invisible="1"/>
+                            <field name="yousign_field" placeholder="e.g., client_information, invoice_number"/>
+                        </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Field Mapping Search View -->
+        <record id="view_yousign_field_mapping_search" model="ir.ui.view">
+            <field name="name">yousign.field.mapping.search</field>
+            <field name="model">yousign.field.mapping</field>
+            <field name="arch" type="xml">
+                <search string="Search Field Mappings">
+                    <field name="template_id"/>
+                    <field name="template_name"/>
+                    <field name="odoo_field"/>
+                    <field name="yousign_field"/>
+                    <filter string="Active" name="active" domain="[('active', '=', True)]"/>
+                    <filter string="Inactive" name="inactive" domain="[('active', '=', False)]"/>
+                    <group expand="0" string="Group By">
+                        <filter string="Template" name="group_template" context="{'group_by': 'template_id'}"/>
+                        <filter string="YouSign Field" name="group_yousign_field" context="{'group_by': 'yousign_field'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Field Mapping Action -->
+        <record id="action_yousign_field_mapping" model="ir.actions.act_window">
+            <field name="name">Field Mappings</field>
+            <field name="res_model">yousign.field.mapping</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_yousign_field_mapping_search"/>
+            <field name="context">{'search_default_active': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first field mapping!
+                </p>
+                <p>
+                    Field mappings allow you to define how Odoo data flows into YouSign templates.
+                    Map Odoo fields (like partner_id.name) to YouSign template fields (like client_information).
+                </p>
+            </field>
+        </record>
+
+        <!-- Field Mapping Menu Item -->
+        <menuitem id="menu_yousign_field_mapping"
+                  name="Field Mappings"
+                  parent="menu_yousign_root"
+                  action="action_yousign_field_mapping"
+                  sequence="20"/>
+
+    </data>
+</odoo>

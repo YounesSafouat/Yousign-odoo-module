@@ -1,0 +1,107 @@
+/* YouSign Field Selector Modal */
+.yousign-field-selector-modal .modal-dialog {
+    max-width: 600px;
+}
+
+.yousign-field-selector-modal .modal-body {
+    padding: 0;
+    min-height: 400px;
+    max-height: 600px;
+    overflow: hidden;
+}
+
+/* Breadcrumbs */
+.field-breadcrumbs {
+    padding: 15px 20px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.breadcrumb-item {
+    padding: 4px 12px;
+    background: #e9ecef;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    color: #495057;
+    transition: all 0.2s;
+}
+
+.breadcrumb-item:hover {
+    background: #007bff;
+    color: white;
+}
+
+.breadcrumb-separator {
+    color: #6c757d;
+    font-size: 12px;
+}
+
+/* Field List Container */
+.field-list-container {
+    padding: 15px;
+    max-height: 450px;
+    overflow-y: auto;
+}
+
+.loading-spinner {
+    text-align: center;
+    padding: 40px 20px;
+    color: #6c757d;
+}
+
+.loading-spinner i {
+    margin-right: 8px;
+}
+
+/* Field List */
+.yousign-field-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.yousign-field-item {
+    padding: 12px 15px;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s;
+    background: white;
+}
+
+.yousign-field-item:hover {
+    background: #f8f9fa;
+    border-color: #adb5bd;
+}
+
+.yousign-field-item.relational {
+    background: #e3f2fd;
+    border-color: #90caf9;
+}
+
+.yousign-field-item.relational:hover {
+    background: #bbdefb;
+    border-color: #64b5f6;
+}
+
+.yousign-field-item .field-name {
+    font-weight: 500;
+    color: #212529;
+}
+
+.yousign-field-item.relational .field-name {
+    color: #1976d2;
+}
+
+.yousign-field-item i.fa-chevron-right {
+    color: #1976d2;
+    font-size: 14px;
+}

@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_yousign_signature_user,yousign.signature.user,model_yousign_signature,base.group_user,1,1,1,0
+access_yousign_signature_manager,yousign.signature.manager,model_yousign_signature,base.group_erp_manager,1,1,1,1
+access_yousign_field_mapping_user,yousign.field.mapping.user,model_yousign_field_mapping,base.group_user,1,1,1,0
+access_yousign_field_mapping_manager,yousign.field.mapping.manager,model_yousign_field_mapping,base.group_erp_manager,1,1,1,1

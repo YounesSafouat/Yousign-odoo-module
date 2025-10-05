@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+
+        <record id="view_res_config_settings_yousign" model="ir.ui.view">
+            <field name="name">res.config.settings.yousign</field>
+            <field name="model">res.config.settings</field>
+            <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//form" position="inside">
+                    <div class="app_settings_block" data-string="YouSign Integration" string="YouSign Integration" data-key="yousign_integration">
+                        <h2>YouSign Integration</h2>
+                        <div class="row mt16 o_settings_container">
+                            <div class="col-12 col-lg-6 o_setting_box">
+                                <div class="o_setting_left_pane">
+                                    <field name="yousign_environment"/>
+                                </div>
+                                <div class="o_setting_right_pane">
+                                    <label for="yousign_environment">Environment</label>
+                                    <div class="text-muted">
+                                        Choose between sandbox (for testing) or production environment
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-6 o_setting_box">
+                                <div class="o_setting_left_pane">
+                                    <field name="yousign_api_key" widget="password"/>
+                                </div>
+                                <div class="o_setting_right_pane">
+                                    <label for="yousign_api_key">API Key</label>
+                                    <div class="text-muted">
+                                        Your YouSign API key for authentication
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-6 o_setting_box">
+                                <div class="o_setting_left_pane">
+                                    <field name="yousign_base_url"/>
+                                </div>
+                                <div class="o_setting_right_pane">
+                                    <label for="yousign_base_url">Base URL</label>
+                                    <div class="text-muted">
+                                        Base URL for YouSign API (usually auto-configured based on environment)
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

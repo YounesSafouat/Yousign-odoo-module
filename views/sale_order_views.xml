@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Sale Order Form View Extension -->
+        <record id="view_sale_order_form_yousign" model="ir.ui.view">
+            <field name="name">sale.order.form.yousign</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//header" position="inside">
+                    <button name="action_send_for_yousign_signature" type="object" string="Send for YouSign Signature" 
+                            class="btn-primary" invisible="yousign_signature_id" 
+                            confirm="Are you sure you want to send this quotation for YouSign signature?"/>
+                    <button name="action_view_yousign_signature" type="object" string="View YouSign Signature" 
+                            class="btn-secondary" invisible="not yousign_signature_id"/>
+                    <field name="yousign_signature_status" widget="statusbar" statusbar_visible="draft,ongoing,done" 
+                           invisible="not yousign_signature_id"/>
+                </xpath>
+                <xpath expr="//field[@name='partner_id']" position="after">
+                    <field name="yousign_signature_id" invisible="1"/>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

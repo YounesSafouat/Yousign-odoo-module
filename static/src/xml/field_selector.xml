@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+    <t t-name="yousign_integration.FieldSelector" owl="1">
+        <div class="field-selector-widget">
+            <div class="field-display" t-on-click="() => this.openFieldSelector()">
+                <span t-if="state.currentPath" t-esc="state.currentPath"/>
+                <span t-else="" class="placeholder">Click to select field...</span>
+                <i class="fa fa-search"/>
+            </div>
+        </div>
+    </t>
+</templates>

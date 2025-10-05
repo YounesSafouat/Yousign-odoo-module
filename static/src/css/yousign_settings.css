@@ -1,0 +1,88 @@
+/* YouSign Integration Settings Styling - Only for YouSign section */
+.app_settings_block[data-key="yousign_integration"] .o_setting_box {
+    margin-bottom: 20px;
+    padding: 15px;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    background-color: #ffffff;
+}
+
+.app_settings_block[data-key="yousign_integration"] .o_setting_left_pane {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.app_settings_block[data-key="yousign_integration"] .o_setting_right_pane {
+    width: 100%;
+}
+
+.app_settings_block[data-key="yousign_integration"] .o_setting_right_pane label {
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.app_settings_block[data-key="yousign_integration"] .o_setting_right_pane .text-muted {
+    color: #6c757d;
+    font-size: 0.875rem;
+    margin-top: 5px;
+}
+
+/* Ensure input fields are fully visible - only in YouSign section */
+.app_settings_block[data-key="yousign_integration"] .o_setting_box .o_input {
+    width: 100%;
+    min-width: 200px;
+    padding: 8px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.app_settings_block[data-key="yousign_integration"] .o_setting_box .o_input:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    outline: 0;
+}
+
+/* Dropdown styling - only in YouSign section */
+.app_settings_block[data-key="yousign_integration"] .o_setting_box .o_field_selection {
+    width: 100%;
+    min-width: 200px;
+}
+
+.app_settings_block[data-key="yousign_integration"] .o_setting_box .o_field_selection select {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 14px;
+    background-color: #ffffff;
+}
+
+/* Password field styling - only in YouSign section */
+.app_settings_block[data-key="yousign_integration"] .o_setting_box .o_field_password {
+    width: 100%;
+    min-width: 200px;
+}
+
+.app_settings_block[data-key="yousign_integration"] .o_setting_box .o_field_password input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+/* Responsive design - only for YouSign section */
+@media (max-width: 768px) {
+    .app_settings_block[data-key="yousign_integration"] .o_setting_box {
+        margin-bottom: 15px;
+        padding: 10px;
+    }
+    
+    .app_settings_block[data-key="yousign_integration"] .o_setting_left_pane,
+    .app_settings_block[data-key="yousign_integration"] .o_setting_right_pane {
+        width: 100%;
+    }
+}

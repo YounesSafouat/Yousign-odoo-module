@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Main Menu -->
+        <menuitem id="menu_yousign_root" name="YouSign" sequence="20" web_icon="yousign_integration,static/description/icon.png"/>
+        
+        <!-- YouSign Signatures Menu -->
+        <menuitem id="menu_yousign_signatures" name="Signature Requests" parent="menu_yousign_root" 
+                  action="action_yousign_signature" sequence="10"/>
+        
+        <!-- YouSign Field Mappings Menu -->
+        <menuitem id="menu_yousign_field_mapping"
+                  name="Field Mappings"
+                  parent="menu_yousign_root"
+                  action="action_yousign_field_mapping"
+                  sequence="20"/>
+
+    </data>
+</odoo>

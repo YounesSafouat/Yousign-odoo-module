@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- YouSign Signature List View -->
+        <record id="view_yousign_signature_list" model="ir.ui.view">
+            <field name="name">yousign.signature.list</field>
+            <field name="model">yousign.signature</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="display_name"/>
+                    <field name="email"/>
+                    <field name="template_id"/>
+                    <field name="sale_order_id"/>
+                    <field name="signature_status"/>
+                    <field name="signature_date"/>
+                    <field name="signature_request_id"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- YouSign Signature Form View -->
+        <record id="view_yousign_signature_form" model="ir.ui.view">
+            <field name="name">yousign.signature.form</field>
+            <field name="model">yousign.signature</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_send_to_yousign" type="object" string="Send to YouSign" 
+                                class="btn-primary" confirm="Are you sure you want to send this document to YouSign?"
+                                invisible="signature_status != 'draft'"/>
+                        <button name="action_check_signature_status" type="object" string="Check Status" 
+                                class="btn-secondary" invisible="not signature_request_id"/>
+                        <button name="action_view_sale_order" type="object" string="View Devis" 
+                                class="btn-info" invisible="not sale_order_id"/>
+                        <button name="action_analyze_template" type="object" string="Analyze Template" 
+                                class="btn-secondary" invisible="not template_id"/>
+                        <button name="action_view_signed_document" type="object" string="View Signed Document" 
+                                class="btn-success" invisible="not signed_document"/>
+                        <field name="signature_status" widget="statusbar" statusbar_visible="draft,ongoing,done"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="display_name" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="firstname" required="1"/>
+                                <field name="lastname" required="1"/>
+                                <field name="email" required="1"/>
+                                <field name="sale_order_id"/>
+                            </group>
+                            <group>
+                                <field name="template_id" widget="selection" required="1"/>
+                                <field name="template_required_fields" widget="text" readonly="1" 
+                                       invisible="not template_required_fields"/>
+                                <field name="signature_request_id" readonly="1"/>
+                                <field name="signature_link" readonly="1" widget="url" 
+                                       invisible="not signature_link"/>
+                            </group>
+                        </group>
+                        
+                        <!-- Webhook tracking fields -->
+                        <group string="Signature Tracking" invisible="signature_status == 'draft'">
+                            <group>
+                                <field name="signature_date" readonly="1" 
+                                       invisible="not signature_date"/>
+                                <field name="completion_date" readonly="1" 
+                                       invisible="not completion_date"/>
+                            </group>
+                            <group>
+                                <field name="refusal_date" readonly="1" 
+                                       invisible="not refusal_date"/>
+                                <field name="expiration_date" readonly="1" 
+                                       invisible="not expiration_date"/>
+                            </group>
+                        </group>
+                        
+                        <!-- Signed document -->
+                        <group string="Signed Document" invisible="not signed_document">
+                            <field name="signed_document_name" readonly="1"/>
+                            <field name="signed_document" readonly="1" widget="binary" 
+                                   filename="signed_document_name"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- YouSign Signature Search View -->
+        <record id="view_yousign_signature_search" model="ir.ui.view">
+            <field name="name">yousign.signature.search</field>
+            <field name="model">yousign.signature</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="display_name"/>
+                    <field name="email"/>
+                    <field name="signature_status"/>
+                    <filter string="Draft" name="draft" domain="[('signature_status', '=', 'draft')]"/>
+                    <filter string="Ongoing" name="ongoing" domain="[('signature_status', '=', 'ongoing')]"/>
+                    <filter string="Done" name="done" domain="[('signature_status', '=', 'done')]"/>
+                    <filter string="Declined" name="declined" domain="[('signature_status', '=', 'declined')]"/>
+                    <filter string="Expired" name="expired" domain="[('signature_status', '=', 'expired')]"/>
+                    <group expand="0" string="Group By">
+                        <filter string="Status" name="group_status" context="{'group_by': 'signature_status'}"/>
+                        <filter string="Sale Order" name="group_sale_order" context="{'group_by': 'sale_order_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- YouSign Signature Action -->
+        <record id="action_yousign_signature" model="ir.actions.act_window">
+            <field name="name">YouSign Signatures</field>
+            <field name="res_model">yousign.signature</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_yousign_signature_search"/>
+            <field name="context">{'check_all_status': True}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create a new YouSign signature request
+                </p>
+                <p>
+                    Fill in the first name, last name, and email fields, then click "Send to YouSign" 
+                    to send the document for electronic signature.
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>
